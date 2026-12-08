@@ -1,1 +1,147 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدفع | VOXLINK SL</title>
+<style>
+*{box-sizing:border-box}
+body{
+font-family:Tahoma,Arial;
+background:#f4f7fc;
+color:#172b4d;
+margin:0;
+line-height:1.8;
+}
+header{
+background:#102b50;
+color:white;
+padding:20px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+.container{
+max-width:500px;
+margin:40px auto;
+padding:20px;
+}
+.card{
+background:white;
+padding:25px;
+border-radius:14px;
+box-shadow:0 4px 15px #102b5010;
+}
+h2{color:#102b50}
+.price{
+color:#168bc5;
+font-size:27px;
+font-weight:bold;
+}
+label{display:block;margin-top:15px}
+input{
+width:100%;
+padding:12px;
+border:1px solid #ccd5df;
+border-radius:8px;
+margin-top:6px;
+font-size:15px;
+}
+.method{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.method input{width:auto}
+button{
+width:100%;
+padding:14px;
+margin-top:25px;
+background:#168bc5;
+color:white;
+border:0;
+border-radius:8px;
+font-size:17px;
+cursor:pointer;
+}
+#success{
+display:none;
+color:#17633a;
+background:#effaf2;
+padding:15px;
+margin-top:20px;
+border-radius:8px;
+}
+.back{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#168bc5;
+}
+</style>
+</head>
+<body>
+
+<header>VOXLINK SL</header>
+
+<div class="container">
+<div class="card">
+
+<h2>إتمام الطلب</h2>
+
+<p>جهاز VOXLINK SL</p>
+<div class="price">500 ريال سعودي</div>
+
+<form id="paymentForm">
+
+<label>الاسم الكامل</label>
+<input type="text" required placeholder="اسم العميل">
+
+<label>رقم الجوال</label>
+<input type="tel" required
+pattern="05[0-9]{8}"
+placeholder="05xxxxxxxx">
+
+<label>طريقة الدفع</label>
+
+<label class="method">
+<input type="radio" name="pay"
+value="الدفع عند الاستلام" checked>
+الدفع عند الاستلام
+</label>
+
+<label class="method">
+<input type="radio" name="pay"
+value="بطاقة تجريبية">
+بطاقة دفع تجريبية
+</label>
+
+<button type="submit">تأكيد الطلب</button>
+
+</form>
+
+<div id="success">
+<h3>تم تأكيد طلبك بنجاح!</h3>
+<p>شكرًا لاختيارك VOXLINK SL.</p>
+</div>
+
+<a class="back" href="index.html">
+العودة للصفحة الرئيسية
+</a>
+
+</div>
+</div>
+
+<script>
+document.getElementById("paymentForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("success").style.display="block";
+this.style.display="none";
+});
+</script>
+
+</body>
+</html>
+
